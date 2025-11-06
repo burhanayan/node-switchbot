@@ -14,6 +14,8 @@ The `SwitchBotOpenAPI` class allows you to interact with SwitchBot devices using
     - [`deleteWebhook()` Method](#deletewebhook-method)
   - [Logging](#logging)
   - [Supported Devices](#supported-devices)
+  - [Robot Vacuum Methods](#robot-vacuum-methods)
+  - [Bot Controller Methods](#bot-controller-methods)
 
 ## OpenAPI
 
@@ -180,6 +182,72 @@ The following devices are supported.
 | SwitchBot Evaporative Humidifier (Auto-refill) | Yes             | Yes             |
 | SwitchBot Color Bulb                           | Yes             | Yes             |
 | SwitchBot LED Strip Light                      | Yes             | Yes             |
+
+### Robot Vacuum Methods
+
+#### `controlRobotVacuum` Method
+
+Controls a Robot Vacuum with predefined commands. This method is now part of the `RobotVacuumController` class, which uses the `SwitchBotOpenAPI` instance.
+
+```typescript
+import { RobotVacuumController, SwitchBotOpenAPI } from 'node-switchbot'
+
+const api = new SwitchBotOpenAPI('your-token', 'your-secret')
+const vacuum = new RobotVacuumController(api)
+
+vacuum.controlRobotVacuum('device-id', 'startCleaning', { suctionLevel: 3 })
+  .then(response => console.log('Robot Vacuum Controlled:', response))
+  .catch(error => console.error('Error:', error))
+```
+
+#### `getRobotVacuumStatus` Method
+
+Retrieves the status of a Robot Vacuum. This method is now part of the `RobotVacuumController` class, which uses the `SwitchBotOpenAPI` instance.
+
+```typescript
+import { RobotVacuumController, SwitchBotOpenAPI } from 'node-switchbot'
+
+const api = new SwitchBotOpenAPI('your-token', 'your-secret')
+const vacuum = new RobotVacuumController(api)
+
+vacuum.getRobotVacuumStatus('device-id')
+  .then(status => console.log('Robot Vacuum Status:', status))
+  .catch(error => console.error('Error:', error))
+```
+
+### Bot Controller Methods
+
+#### `turnOn`, `turnOff`, and `press` Methods
+
+The `BotController` class provides methods to control SwitchBot Bots using the `SwitchBotOpenAPI` instance. These methods include `turnOn`, `turnOff`, and `press`.
+
+```typescript
+import { BotController, SwitchBotOpenAPI } from 'node-switchbot'
+
+const api = new SwitchBotOpenAPI('your-token', 'your-secret')
+const botController = new BotController(api)
+
+// Turn on the bot
+botController.turnOn('device-id')
+  .then(() => console.log('Bot turned on'))
+  .catch(error => console.error('Error:', error))
+
+// Turn off the bot
+botController.turnOff('device-id')
+  .then(() => console.log('Bot turned off'))
+  .catch(error => console.error('Error:', error))
+
+// Press the bot
+botController.press('device-id')
+  .then(() => console.log('Bot pressed'))
+  .catch(error => console.error('Error:', error))
+```
+
+### Notes on Refactoring
+
+The `controlRobotVacuum` and `getRobotVacuumStatus` methods have been moved to the `RobotVacuum` class. This class uses the Composition pattern, taking a `SwitchBotOpenAPI` instance as a dependency. This approach improves modularity and future-proofing by separating the robot vacuum logic from the `SwitchBotOpenAPI` class.
+
+The `turnOn`, `turnOff`, and `press` methods have been moved to the `BotController` class. This class uses the Composition pattern, taking a `SwitchBotOpenAPI` instance as a dependency. This approach improves modularity and future-proofing by separating the bot control logic from the `SwitchBotOpenAPI` class.
 
 ### Summary
 

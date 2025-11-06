@@ -1,18 +1,18 @@
-/* eslint-disable import/order */
-/* eslint-disable */
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest'
+import type { Mock } from 'vitest'
+
+import * as undici from 'undici'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { SwitchBotOpenAPI } from '../switchbot-openapi'
 
 // Mock undici.request in ESM via module mock
 vi.mock('undici', async () => {
   const actual = await vi.importActual<typeof import('undici')>('undici')
   return { ...actual, request: vi.fn() }
 })
-import * as undici from 'undici'
 
 // Alias the mocked request function
 const requestMock = undici.request as Mock
-
-import { SwitchBotOpenAPI } from './switchbot-openapi'
 
 describe('switchBotOpenAPI', () => {
   beforeEach(() => {

@@ -3,12 +3,8 @@
  * index.ts: Switchbot BLE API registration.
  */
 // Primary module exports
-export * from './device.js'
-export { ParameterChecker, parameterChecker } from './parameter-checker.js'
+export { BotController } from './devices/bot-controller.js'
+export { RobotVacuumController } from './devices/robot-vacuum-controller.js'
 export { updateBaseURL, urls } from './settings.js'
 export * from './switchbot-ble.js'
 export * from './switchbot-openapi.js'
-
-// Type definitions
-export * from './types/ble.js'
-export * from './types/openapi.js'
