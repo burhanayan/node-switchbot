@@ -1311,6 +1311,7 @@ export class SwitchBotBLE extends EventEmitter {
         case SwitchBotBLEModel.Hub2: return new WoHub2(peripheral, this.noble)
         case SwitchBotBLEModel.OutdoorMeter: return new WoIOSensorTH(peripheral, this.noble)
         case SwitchBotBLEModel.MotionSensor: return new WoPresence(peripheral, this.noble)
+        case SwitchBotBLEModel.PresenceSensor: return new WoPresence(peripheral, this.noble)
         case SwitchBotBLEModel.ContactSensor: return new WoContact(peripheral, this.noble)
         case SwitchBotBLEModel.Remote: return new WoRemote(peripheral, this.noble)
         case SwitchBotBLEModel.ColorBulb: return new WoBulb(peripheral, this.noble)
