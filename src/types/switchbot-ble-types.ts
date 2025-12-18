@@ -32,4 +32,19 @@ export const SwitchBotBLEModel = {
   AirPurifierTable: '7',
 } as const
 
+// Placeholder objects for modelName and modelFriendlyName.
+// Replace with actual mappings if needed.
+export const SwitchBotBLEModelName = {
+  
+} as const
+export const SwitchBotBLEModelFriendlyName = {} as const
+
+export const BLEServiceData = {
+  model: SwitchBotBLEModel,
+  modelName: SwitchBotBLEModelName,
+  modelFriendlyName: SwitchBotBLEModelFriendlyName,
+} as const
+
+export type BLEServiceDataType = typeof BLEServiceData[keyof typeof BLEServiceData]
+
 export type SwitchBotBLEModelType = typeof SwitchBotBLEModel[keyof typeof SwitchBotBLEModel]
